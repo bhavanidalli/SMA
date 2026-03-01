@@ -71,4 +71,13 @@ public class StudentsController(StudentDbContext context) : ControllerBase
 
         return NoContent();
     }
+    [HttpGet("search")]
+public IActionResult SearchStudent(string name)
+{
+    var students = context.Students
+        .Where(s => s.Name.Contains(name))
+        .ToList();
+
+    return Ok(students);
+}
 }
